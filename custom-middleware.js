@@ -1,5 +1,6 @@
 const express = require('express');
 const app = express();
+var username="";
 
 const requestTimeStamp = (req, res, next) => {
     const timeStamp = new Date().toISOString();
@@ -7,16 +8,20 @@ const requestTimeStamp = (req, res, next) => {
     next();
 }   
 app.use(requestTimeStamp);
+app.use(setUsername);
 app.get('/', (req, res) => {
      console.log("home executed");
     res.send("Hello World"); 
+   
 });
+
 
 app.get('/about', (req, res) => {    
     res.send("About Page");
 })
 app.get('/userDetails',(req,res)=>{
-    res.send("User Details Page");      
+       
+    res.end("User Details Page");      
     
 })
 
